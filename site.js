@@ -1,8 +1,41 @@
+const statisticsDate = document.getElementById('statistics-date');
+const copyrightYear = document.getElementById('copyright-year');
+
+if (statisticsDate || copyrightYear) {
+  const dateFormat = new Intl.DateTimeFormat('en-IN', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'
+  });
+  const yearFormat = new Intl.DateTimeFormat('en-IN', {
+    year: 'numeric', timeZone: 'Asia/Kolkata'
+  });
+
+  function updateDateLabels() {
+    const now = new Date();
+    if (statisticsDate) {
+      const text = `Figures as of ${dateFormat.format(now)}.`;
+      if (statisticsDate.textContent !== text) statisticsDate.textContent = text;
+    }
+    if (copyrightYear) {
+      const year = yearFormat.format(now);
+      if (copyrightYear.textContent !== year) copyrightYear.textContent = year;
+    }
+  }
+
+  updateDateLabels();
+  window.setInterval(updateDateLabels, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateDateLabels();
+  });
+  window.addEventListener('pageshow', updateDateLabels);
+}
+
 const menuToggle = document.getElementById('menu-toggle');
 const siteNav = document.getElementById('site-nav');
 
 if (menuToggle && siteNav) {
   const mobileNav = window.matchMedia('(max-width: 860px)');
+  const siteHeader = menuToggle.closest('.site-header');
+  siteHeader.classList.add('nav-ready');
 
   function setMenu(open) {
     menuToggle.setAttribute('aria-expanded', String(open));
@@ -24,6 +57,10 @@ if (menuToggle && siteNav) {
     }
   });
 
+  document.addEventListener('pointerdown', (event) => {
+    if (mobileNav.matches && !siteHeader.contains(event.target)) setMenu(false);
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
       setMenu(false);
@@ -41,6 +78,15 @@ const enquiryStatus = document.getElementById('enquiry-status');
 const enquiryFallback = document.getElementById('enquiry-fallback');
 
 if (enquiryForm && eventType && enquiryStatus && enquiryFallback) {
+  function updateMobileContactBar() {
+    const active = document.activeElement;
+    const fieldIsFocused = Boolean(active && active.closest('#enquiry-form, #event-estimator') && active.matches('input, select, textarea'));
+    document.body.classList.toggle('form-field-active', fieldIsFocused);
+  }
+
+  document.addEventListener('focusin', updateMobileContactBar);
+  document.addEventListener('focusout', () => window.requestAnimationFrame(updateMobileContactBar));
+
   function clearEnquiryStatus() {
     enquiryStatus.textContent = '';
     enquiryFallback.hidden = true;
@@ -100,6 +146,90 @@ const galleryImage = document.getElementById('gallery-dialog-image');
 const galleryCaption = document.getElementById('gallery-dialog-caption');
 const galleryClose = document.getElementById('gallery-close');
 
+const galleryToggle = document.getElementById('gallery-toggle');
+const extraGalleryImages = Array.from(document.querySelectorAll('[data-gallery-extra]'));
+
+if (galleryToggle && extraGalleryImages.length) {
+  const allPhotos = document.querySelectorAll('#gallery [data-gallery-image]').length;
+  const initialPhotos = allPhotos - extraGalleryImages.length;
+  const galleryCount = document.getElementById('gallery-count');
+  const galleryToggleLabel = document.getElementById('gallery-toggle-label');
+  const galleryToggleIcon = document.getElementById('gallery-toggle-icon');
+  extraGalleryImages.forEach((image) => { image.hidden = true; });
+  document.getElementById('gallery-actions').hidden = false;
+  galleryCount.textContent = `Showing ${initialPhotos} of ${allPhotos} photos`;
+  galleryToggleLabel.textContent = `View all ${allPhotos} photos`;
+
+  galleryToggle.addEventListener('click', () => {
+    const expanded = galleryToggle.getAttribute('aria-expanded') !== 'true';
+    extraGalleryImages.forEach((image) => { image.hidden = !expanded; });
+    galleryToggle.setAttribute('aria-expanded', String(expanded));
+    galleryToggleLabel.textContent = expanded ? 'Show fewer photos' : `View all ${allPhotos} photos`;
+    galleryToggleIcon.textContent = expanded ? '−' : '+';
+    galleryCount.textContent = `Showing ${expanded ? allPhotos : initialPhotos} of ${allPhotos} photos`;
+    if (expanded) {
+      extraGalleryImages[0].focus({ preventScroll: true });
+      extraGalleryImages[0].scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    } else {
+      galleryToggle.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+  });
+}
+
+const celebrationReel = document.getElementById('celebration-reel');
+const reelPlay = document.getElementById('reel-play');
+const reelSound = document.getElementById('reel-sound');
+
+if (celebrationReel && reelPlay) {
+  celebrationReel.defaultMuted = false;
+  celebrationReel.muted = false;
+  celebrationReel.volume = 1;
+
+  function updateReelSound() {
+    const soundOn = !celebrationReel.muted && celebrationReel.volume > 0;
+    const action = `${celebrationReel.ended ? 'Replay' : 'Play'} ${soundOn ? 'with' : 'without'} music`;
+    document.getElementById('reel-play-label').textContent = action;
+    reelPlay.setAttribute('aria-label', action);
+    if (reelSound) {
+      reelSound.setAttribute('aria-pressed', String(soundOn));
+      reelSound.title = soundOn ? 'Mute music' : 'Turn music on';
+      document.getElementById('reel-sound-label').textContent = soundOn ? 'Sound on' : 'Sound off';
+    }
+  }
+
+  if (reelSound) {
+    reelSound.hidden = false;
+    reelSound.addEventListener('click', () => {
+      const enableSound = celebrationReel.muted || celebrationReel.volume === 0;
+      celebrationReel.muted = !enableSound;
+      if (enableSound) celebrationReel.volume = 1;
+      updateReelSound();
+    });
+  }
+  celebrationReel.addEventListener('volumechange', updateReelSound);
+  updateReelSound();
+  reelPlay.hidden = false;
+  reelPlay.addEventListener('click', () => {
+    if (celebrationReel.ended) celebrationReel.currentTime = 0;
+    celebrationReel.play().catch(() => {
+      // Keep native controls available if the browser requires a second gesture.
+      celebrationReel.focus();
+    });
+  });
+  celebrationReel.addEventListener('play', () => {
+    if (document.activeElement === reelPlay) celebrationReel.focus({ preventScroll: true });
+    reelPlay.hidden = true;
+  });
+  celebrationReel.addEventListener('ended', () => {
+    updateReelSound();
+    reelPlay.hidden = false;
+  });
+  celebrationReel.addEventListener('error', () => { reelPlay.hidden = true; });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) celebrationReel.pause();
+  });
+}
+
 if (galleryDialog?.showModal && galleryImage && galleryCaption && galleryClose) {
   let openedFrom;
 
@@ -134,7 +264,6 @@ if (reviewsCarousel) {
   const reviews = Array.from(track.querySelectorAll('.quote'));
   const controls = reviewsCarousel.querySelector('.reviews-controls');
   const playback = document.getElementById('reviews-playback');
-  const position = document.getElementById('reviews-position');
   const announcement = document.getElementById('reviews-announcement');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -171,7 +300,7 @@ if (reviewsCarousel) {
         timer = window.setTimeout(() => {
           showReview(currentReview + 1);
           scheduleReview();
-        }, 8000);
+        }, 4000);
       }
     }
 
@@ -194,7 +323,6 @@ if (reviewsCarousel) {
         const step = reviews[1].offsetLeft - reviews[0].offsetLeft;
         if (step <= 0) return;
         currentReview = Math.max(0, Math.min(reviews.length - 1, Math.round(track.scrollLeft / step)));
-        position.textContent = `${currentReview + 1} / ${reviews.length}`;
       });
     }, { passive: true });
 
@@ -254,7 +382,6 @@ if (reviewsCarousel) {
     } else {
       visible = true;
     }
-    position.textContent = `1 / ${reviews.length}`;
     updatePlayback();
     scheduleReview();
   }

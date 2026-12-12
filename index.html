@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mythri Events plans housewarmings, Gruha Pravesh ceremonies and birthdays across Bengaluru, with décor, catering and event day coordination.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Mythri Events plans housewarmings, Gruha Pravesh ceremonies and birthdays across Bengaluru, with decor, catering and event day coordination.">
   <meta name="theme-color" content="#faf6ee">
   <title>Mythri Events | Housewarmings &amp; Birthdays in Bengaluru</title>
   <link rel="icon" type="image/png" href="images/mythri-loading.png">
@@ -12,7 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/priestacy" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="business-data.js" defer></script>
+  <script src="event-pricing.js" defer></script>
   <script src="site.js" defer></script>
+  <script src="event-planner.js" defer></script>
 </head>
 <body>
   <div class="page-loader" aria-hidden="true">
@@ -48,6 +51,7 @@
         <a href="#portfolio">Our work</a>
         <a href="#experience">How it works</a>
         <a href="#packages">Packages</a>
+        <a href="#cost-calculator">Cost calculator</a>
         <a class="button button-small" href="#contact">Enquire <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -64,17 +68,17 @@
             <p>We handle every detail so you can simply celebrate.</p>
           </div>
           <div class="hero-actions">
-            <a class="button" href="#contact">Plan your celebration <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#cost-calculator">Estimate your budget <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="#portfolio">Explore our work <span aria-hidden="true">↓</span></a>
           </div>
         </div>
 
         <div class="hero-visual">
           <div class="hero-arch">
-            <img class="hero-image" src="images/image_5.png" width="1920" height="2560" alt="A Gruha Pravesh pooja altar dressed in red and yellow flowers with ceremonial offerings" fetchpriority="high">
+            <img class="hero-image" src="images/image_5.png" width="1920" height="2560" alt="A Gruha Pravesh pooja altar dressed in red and yellow flowers with ceremonial offerings" fetchpriority="high" srcset="images/optimized/image_5-480.webp 480w, images/optimized/image_5-960.webp 960w, images/image_5.png 1920w" sizes="(max-width: 660px) 72vw, (max-width: 860px) 40vw, 480px" decoding="async">
           </div>
           <div class="hero-inset">
-            <img src="images/image_9.png" width="768" height="768" alt="A fifth birthday dessert table framed by ocean blue balloons">
+            <img src="images/image_9.png" width="768" height="768" alt="A fifth birthday dessert table framed by ocean blue balloons" srcset="images/optimized/image_9-480.webp 480w, images/optimized/image_9-768.webp 768w" sizes="(max-width: 660px) 32vw, 190px" decoding="async">
           </div>
           <span class="hero-spark" aria-hidden="true">✦</span>
           <span class="hero-spark hero-spark-small" aria-hidden="true">✧</span>
@@ -90,18 +94,32 @@
       </div>
     </div>
 
+    <section class="trust-section" id="our-story" aria-labelledby="trust-title">
+      <div class="shell trust-layout">
+        <div class="trust-copy">
+          <p class="eyebrow">Celebrations shared. Trust earned.</p>
+          <h2 id="trust-title">Happy clients.<br><em>Beautiful memories.</em></h2>
+          <p>Thank you for making Mythri Events part of your story. We bring that same care to every detail of your celebration.</p>
+        </div>
+        <div class="business-statistics" id="business-statistics">
+          <article class="business-stat"><span class="stat-flower" aria-hidden="true">✳</span><strong class="business-stat-value">450+</strong><h3>Happy clients</h3><p>And so many moments to remember.</p></article>
+        </div>
+      </div>
+      <p class="shell statistics-date" id="statistics-date"></p>
+    </section>
+
     <section class="section shell" id="services" aria-labelledby="services-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow">What we plan</p>
           <h2 id="services-title">Make it <em>your kind of celebration.</em></h2>
         </div>
-        <p>Tell us what you’re imagining. We’ll bring the décor, food, rituals and entertainment together around your space and guests.</p>
+        <p>Tell us what you’re imagining. We’ll bring the decor, food, rituals and entertainment together around your space and guests.</p>
       </div>
       <div class="service-grid">
         <article class="service-card" id="housewarmings">
           <div class="service-photo service-photo-housewarming">
-            <img src="images/image_3.png" width="500" height="383" alt="House entrance with golden marigold drapes above the steps" loading="lazy">
+            <img src="images/image_3.png" width="500" height="383" alt="House entrance with golden marigold drapes above the steps" loading="lazy" srcset="images/optimized/image_3-480.webp 480w, images/optimized/image_3-500.webp 500w" sizes="(max-width: 660px) calc(100vw - 40px), (max-width: 860px) 60vw, 720px" decoding="async">
           </div>
           <div class="service-body">
             <h3>Housewarmings</h3>
@@ -111,7 +129,7 @@
         </article>
         <article class="service-card" id="birthdays">
           <div class="service-photo service-photo-birthday">
-            <img src="images/image_11.png" width="2000" height="1500" alt="Children’s birthday stage with balloons, themed cutouts and illuminated letters" loading="lazy">
+            <img src="images/image_11.png" width="2000" height="1500" alt="Children’s birthday stage with balloons, themed cutouts and illuminated letters" loading="lazy" srcset="images/optimized/image_11-480.webp 480w, images/image_11.png 2000w" sizes="(max-width: 660px) calc(100vw - 40px), (max-width: 860px) 30vw, 375px" decoding="async">
           </div>
           <div class="service-body">
             <h3>Kids’ birthdays</h3>
@@ -121,7 +139,7 @@
         </article>
         <article class="service-card" id="milestones">
           <div class="service-photo service-photo-milestone">
-            <img src="images/image_10.png" width="1205" height="1599" alt="Gold and ivory balloon arch around a green party backdrop" loading="lazy">
+            <img src="images/image_10.png" width="1205" height="1599" alt="Gold and ivory balloon arch around a green party backdrop" loading="lazy" srcset="images/optimized/image_10-480.webp 480w, images/optimized/image_10-960.webp 960w, images/image_10.png 1205w" sizes="(max-width: 660px) calc(100vw - 40px), (max-width: 860px) 30vw, 375px" decoding="async">
           </div>
           <div class="service-body">
             <h3>Milestone birthdays</h3>
@@ -141,23 +159,60 @@
           </div>
           <a class="text-link" href="https://www.instagram.com/mythri_events5/" target="_blank" rel="noopener noreferrer">More on Instagram <span aria-hidden="true">↗</span></a>
         </div>
+        <figure class="celebration-reel" aria-labelledby="reel-title">
+          <div class="reel-player">
+            <video id="celebration-reel" controls playsinline preload="none" poster="images/celebrations-poster.jpg" width="1280" height="720" tabindex="0" aria-labelledby="reel-title" aria-describedby="reel-description reel-meta">
+              <source src="Videos/mythri-celebrations-with-music.mp4" type="video/mp4">
+              Your browser cannot play this video. <a href="Videos/mythri-celebrations-with-music.mp4">Watch the celebration reel</a>.
+            </video>
+            <button class="reel-play" id="reel-play" type="button" aria-label="Play with music" hidden><span class="reel-play-icon" aria-hidden="true">▶</span><span id="reel-play-label">Play with music</span></button>
+          </div>
+          <figcaption class="reel-caption">
+            <div><p class="eyebrow">Moments in motion</p><h3 id="reel-title">A glimpse of the celebration.</h3><p id="reel-description">Floral welcomes, warm lights, rangoli and fresh marigolds—the details that bring our celebrations together.</p></div>
+            <div class="reel-tools"><span class="reel-meta" id="reel-meta">25 seconds · Soft instrumental</span><button class="reel-sound" id="reel-sound" type="button" aria-label="Music" aria-pressed="true" aria-controls="celebration-reel" title="Mute music" hidden><span aria-hidden="true">♫</span><span id="reel-sound-label">Sound on</span></button></div>
+          </figcaption>
+        </figure>
         <div class="gallery-grid" id="gallery">
           <a class="gallery-tile gallery-tile-main" href="images/image_5.png" data-gallery-image data-gallery-caption="Flowers and offerings for a Gruha Pravesh">
-            <img src="images/image_5.png" width="1920" height="2560" alt="Pooja altar with red and yellow flower garlands and ceremonial offerings" loading="lazy">
+            <img src="images/image_5.png" width="1920" height="2560" alt="Pooja altar with red and yellow flower garlands and ceremonial offerings" loading="lazy" srcset="images/optimized/image_5-480.webp 480w, images/optimized/image_5-960.webp 960w, images/image_5.png 1920w" sizes="(max-width: 660px) 45vw, 380px" decoding="async">
             <span class="gallery-label">Gruha Pravesh <span aria-hidden="true">↗</span></span>
           </a>
           <a class="gallery-tile" href="images/image_9.png" data-gallery-image data-gallery-caption="An ocean themed fifth birthday">
-            <img src="images/image_9.png" width="768" height="768" alt="An ocean themed fifth birthday dessert table with blue balloon decorations" loading="lazy">
+            <img src="images/image_9.png" width="768" height="768" alt="An ocean themed fifth birthday dessert table with blue balloon decorations" loading="lazy" srcset="images/optimized/image_9-480.webp 480w, images/optimized/image_9-768.webp 768w" sizes="(max-width: 660px) 45vw, 380px" decoding="async">
             <span class="gallery-label">Birthday styling <span aria-hidden="true">↗</span></span>
           </a>
           <a class="gallery-tile" href="images/image_12.png" data-gallery-image data-gallery-caption="Buffet served in brass vessels">
-            <img src="images/image_12.png" width="612" height="459" alt="Brass serving vessels filled with food at a catered buffet" loading="lazy">
+            <img src="images/image_12.png" width="612" height="459" alt="Brass serving vessels filled with food at a catered buffet" loading="lazy" srcset="images/optimized/image_12-480.webp 480w, images/optimized/image_12-612.webp 612w" sizes="(max-width: 660px) 45vw, 380px" decoding="async">
             <span class="gallery-label">Catering <span aria-hidden="true">↗</span></span>
           </a>
           <a class="gallery-tile gallery-tile-wide" href="images/image_3.png" data-gallery-image data-gallery-caption="An entrance dressed with marigolds">
-            <img src="images/image_3.png" width="500" height="383" alt="Yellow marigold garlands draped over a welcoming entrance" loading="lazy">
+            <img src="images/image_3.png" width="500" height="383" alt="Yellow marigold garlands draped over a welcoming entrance" loading="lazy" srcset="images/optimized/image_3-480.webp 480w, images/optimized/image_3-500.webp 500w" sizes="(max-width: 660px) calc(100vw - 40px), (max-width: 860px) 60vw, 720px" decoding="async">
             <span class="gallery-label">Entrance florals <span aria-hidden="true">↗</span></span>
           </a>
+          <a class="gallery-tile" href="images/image_1.png" data-gallery-image data-gallery-extra data-gallery-caption="A colourful welcome with floral garlands and teal and yellow drapes">
+            <img src="images/image_1.png" width="807" height="1000" alt="A home exterior styled with teal and yellow drapes and fresh floral garlands" loading="lazy" srcset="images/optimized/image_1-480.webp 480w, images/optimized/image_1-807.webp 807w" sizes="(max-width: 660px) 45vw, 380px" decoding="async">
+            <span class="gallery-label">A colourful welcome <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="gallery-tile" href="images/image_2.png" data-gallery-image data-gallery-extra data-gallery-caption="Fresh floral garlands for a new beginning at home">
+            <img src="images/image_2.png" width="1000" height="1430" alt="A wooden home doorway framed by white and yellow flower garlands" loading="lazy" srcset="images/optimized/image_2-480.webp 480w, images/optimized/image_2-960.webp 960w, images/image_2.png 1000w" sizes="(max-width: 660px) 45vw, 380px" decoding="async">
+            <span class="gallery-label">A new beginning <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="gallery-tile" href="images/image_4.png" data-gallery-image data-gallery-extra data-gallery-caption="Traditional palm-leaf entrance styling with floral garlands">
+            <img src="images/image_4.png" width="600" height="400" alt="A traditional entrance structure decorated with green palm leaves and floral garlands" loading="lazy" srcset="images/optimized/image_4-480.webp 480w, images/optimized/image_4-600.webp 600w" sizes="(max-width: 660px) 45vw, 380px" decoding="async">
+            <span class="gallery-label">Traditional styling <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="gallery-tile" href="images/image_10.png" data-gallery-image data-gallery-extra data-gallery-caption="A gold, white and green balloon backdrop for a birthday celebration">
+            <img src="images/image_10.png" width="1205" height="1599" alt="Gold, white and green balloons surrounding a green birthday backdrop" loading="lazy" srcset="images/optimized/image_10-480.webp 480w, images/optimized/image_10-960.webp 960w, images/image_10.png 1205w" sizes="(max-width: 660px) 45vw, 380px" decoding="async">
+            <span class="gallery-label">Balloon backdrops <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="gallery-tile gallery-tile-wide" href="images/image_11.png" data-gallery-image data-gallery-extra data-gallery-caption="A personalised birthday stage with an illuminated Agastya name display">
+            <img src="images/image_11.png" width="2000" height="1500" alt="A colourful birthday stage with balloons, themed cutouts and an illuminated Agastya name display" loading="lazy" srcset="images/optimized/image_11-480.webp 480w, images/image_11.png 2000w" sizes="(max-width: 660px) calc(100vw - 40px), (max-width: 860px) 60vw, 720px" decoding="async">
+            <span class="gallery-label">Personalised birthdays <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <div class="gallery-actions" id="gallery-actions" hidden>
+          <p id="gallery-count" role="status" aria-live="polite">Showing 4 of 9 photos</p>
+          <button class="button gallery-toggle" id="gallery-toggle" type="button" aria-controls="gallery" aria-expanded="false"><span id="gallery-toggle-label">View all 9 photos</span><span id="gallery-toggle-icon" aria-hidden="true">+</span></button>
         </div>
       </div>
     </section>
@@ -176,7 +231,7 @@
         </li>
         <li>
           <h3>Choose your look and plan</h3>
-          <p>Review the décor, food and entertainment options, then agree on the details and schedule together.</p>
+          <p>Review the decor, food and entertainment options, then agree on the details and schedule together.</p>
         </li>
         <li>
           <h3>Enjoy the day</h3>
@@ -193,7 +248,7 @@
           <div class="quote-grid" id="reviews-track">
             <figure class="quote">
               <div class="quote-heading">
-                <span class="quote-mark" aria-hidden="true">“</span>
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
                 <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
               </div>
               <blockquote>Our daughter's unicorn party felt like a storybook. The Mythri games host kept 20 kids engaged while we actually enjoyed the guests.</blockquote>
@@ -201,7 +256,7 @@
             </figure>
             <figure class="quote">
               <div class="quote-heading">
-                <span class="quote-mark" aria-hidden="true">“</span>
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
                 <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
               </div>
               <blockquote>They ran our gruha pravesh like clockwork – priest coordination, prasad, buffet, valet – everything just appeared at the right time.</blockquote>
@@ -209,7 +264,7 @@
             </figure>
             <figure class="quote">
               <div class="quote-heading">
-                <span class="quote-mark" aria-hidden="true">“</span>
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
                 <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
               </div>
               <blockquote>We briefed them on 'speakeasy meets Carnatic' for a 40th. They delivered an immersive terrace and a tears-worthy AV in 3 weeks.</blockquote>
@@ -217,7 +272,7 @@
             </figure>
             <figure class="quote">
               <div class="quote-heading">
-                <span class="quote-mark" aria-hidden="true">“</span>
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
                 <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
               </div>
               <blockquote>The balloon arch and themed backdrops were Instagram-worthy. Our son still talks about the magic show they arranged!</blockquote>
@@ -225,25 +280,136 @@
             </figure>
             <figure class="quote">
               <div class="quote-heading">
-                <span class="quote-mark" aria-hidden="true">“</span>
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
                 <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
               </div>
-              <blockquote>From rangoli to return gifts, every detail was perfect. Our guests are still raving about the food and décor.</blockquote>
+              <blockquote>From rangoli to return gifts, every detail was perfect. Our guests are still raving about the food and decor.</blockquote>
               <figcaption><strong>Meera Reddy</strong><span>Housewarming · Koramangala</span></figcaption>
             </figure>
             <figure class="quote">
               <div class="quote-heading">
-                <span class="quote-mark" aria-hidden="true">“</span>
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
                 <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
               </div>
               <blockquote>They transformed our terrace into a magical venue. The lighting and music setup was beyond our expectations!</blockquote>
               <figcaption><strong>Rohan &amp; Divya</strong><span>Anniversary · HSR Layout</span></figcaption>
             </figure>
+            <figure class="quote" data-review-id="sample-01">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>The flower decoration was elegant and beautifully arranged. Mythri Events gave our celebration a warm, welcoming feel.</blockquote>
+              <figcaption><strong>Ananya &amp; Rakesh</strong><span>Floral decor · Jayanagar</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-02">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>Our birthday celebration came together beautifully. The team listened to our ideas and created a setup that felt personal and cheerful.</blockquote>
+              <figcaption><strong>Kiran</strong><span>Birthday celebration · Marathahalli</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-03">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>We loved the traditional decor for our housewarming. It complemented the occasion and made our home feel even more special.</blockquote>
+              <figcaption><strong>Nandini &amp; Pradeep</strong><span>Housewarming celebration · Banashankari</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-04">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>The team helped us choose a lovely setup within our budget. We appreciated their suggestions and clear communication.</blockquote>
+              <figcaption><strong>Rahul</strong><span>Celebration planning · Hebbal</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-05">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>From the entrance flowers to the stage backdrop, the details worked beautifully together. Our family was delighted with the result.</blockquote>
+              <figcaption><strong>Sneha</strong><span>Celebration decor · JP Nagar</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-06">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>Planning felt much easier with Mythri Events. They were approachable, responsive, and patient with our questions.</blockquote>
+              <figcaption><strong>Aditya</strong><span>Event planning · MG Road</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-07">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>The decor was colourful without feeling crowded. It created a lovely setting for our child’s birthday celebration and family photographs.</blockquote>
+              <figcaption><strong>Kavya &amp; Harish</strong><span>Birthday celebration · Electronic City</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-08">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>We wanted a simple, elegant anniversary setup, and the team understood our brief well. The finished space felt warm and intimate.</blockquote>
+              <figcaption><strong>Sandeep &amp; Aishwarya</strong><span>Anniversary celebration · Ulsoor</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-09">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>The food arrangements and seating worked well for our gathering. We appreciated having these details coordinated by one team.</blockquote>
+              <figcaption><strong>Pooja</strong><span>Guest arrangements · Bellandur</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-10">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>Our guests enjoyed the meal, and the arrangements were neatly presented. Thank you for helping us host a memorable celebration.</blockquote>
+              <figcaption><strong>Varun</strong><span>Celebration catering · BTM Layout</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-11">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>The return gifts were thoughtfully presented and suited our occasion nicely. They were a lovely finishing touch to the celebration.</blockquote>
+              <figcaption><strong>Deepa</strong><span>Return gifts · Malleshwaram</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-12">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>We appreciated the team’s flexibility when finalizing the decor. They listened carefully and helped us make practical choices.</blockquote>
+              <figcaption><strong>Nikhil</strong><span>Decor planning · Rajajinagar</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-13">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>The setup made great use of our available space. It looked inviting and left enough room for everyone to enjoy the celebration comfortably.</blockquote>
+              <figcaption><strong>Shreya</strong><span>Venue styling · Sahakara Nagar</span></figcaption>
+            </figure>
+            <figure class="quote" data-review-id="sample-14">
+              <div class="quote-heading">
+                <img class="review-google-logo" src="images/google-g.svg" alt="Google" width="32" height="32" loading="lazy" decoding="async">
+                <span class="quote-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              </div>
+              <blockquote>A lovely experience from planning through to the event. Thank you, Mythri Events, for the care you put into our family celebration.</blockquote>
+              <figcaption><strong>Arjun &amp; Meghana</strong><span>Family celebration · Yelahanka</span></figcaption>
+            </figure>
           </div>
           <div class="reviews-controls" hidden>
             <div class="reviews-navigation">
               <button type="button" class="review-arrow" data-review-direction="-1" aria-label="Previous review" aria-controls="reviews-track">←</button>
-              <span class="reviews-position" id="reviews-position">1 / 6</span>
               <button type="button" class="review-arrow" data-review-direction="1" aria-label="Next review" aria-controls="reviews-track">→</button>
             </div>
             <button type="button" class="reviews-playback" id="reviews-playback" aria-controls="reviews-track" aria-label="Pause automatic reviews"><span data-playback-icon aria-hidden="true">Ⅱ</span><span data-playback-label>Pause</span></button>
@@ -266,7 +432,7 @@
           <h3>Birthday Spark</h3>
           <p class="package-price"><span>From</span> ₹1.6 lakh</p>
           <ul>
-            <li>Theme concept and décor</li>
+            <li>Theme concept and decor</li>
             <li>Activity host and sound</li>
             <li>Dessert and cake table styling</li>
             <li>Photography available as an add-on</li>
@@ -278,7 +444,7 @@
           <p class="package-price"><span>From</span> ₹2.4 lakh</p>
           <ul>
             <li>Ritual setup and priest coordination</li>
-            <li>Entrance and living room décor</li>
+            <li>Entrance and living room decor</li>
             <li>Buffet planning and service</li>
             <li>Guest flow and valet coordination</li>
           </ul>
@@ -298,26 +464,125 @@
       </div>
     </section>
 
+    <section class="section calculator-section" id="cost-calculator" aria-labelledby="calculator-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">A little planning goes a long way</p><h2 id="calculator-title">Your celebration.<br><em>Your kind of budget.</em></h2></div>
+          <p>Tell us what you have in mind. Compare Budget Friendly, Premium and Luxury estimates for the services you choose.</p>
+        </div>
+        <p class="planner-fallback" id="planner-fallback">Share your decor, seating, menu and return-gift preferences with us for a personal estimate. <a href="#contact">Get in touch</a>.</p>
+        <form class="planner-form" id="event-estimator" aria-label="Event cost calculator" hidden>
+          <div class="planner-form-heading"><h3>Let’s plan the details</h3><span class="planner-step-note">No contact details needed</span></div>
+          <div class="planner-fields">
+            <label for="estimate-event">What are we celebrating?
+              <select id="estimate-event" name="eventType" required><option value="">Choose your occasion</option><option value="housewarming">Housewarming / Gruha Pravesh</option><option value="birthday">Kids’ birthday</option><option value="milestone">Milestone birthday</option><option value="other">Another celebration</option></select>
+            </label>
+            <label for="estimate-guests">Number of guests
+              <input id="estimate-guests" name="guests" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="e.g. 50" required>
+            </label>
+            <label for="estimate-food">Food preference
+              <select id="estimate-food" name="food" required><option value="">Choose a menu type</option><option value="veg">Vegetarian</option><option value="nonveg">Non-vegetarian</option><option value="none">No catering needed</option></select>
+              <span class="planner-field-note">One plate per guest. Subject to menu selection.</span>
+            </label>
+            <fieldset class="planner-decor-field" id="estimate-decor" aria-describedby="decor-selection-note">
+              <legend>Decoration type</legend>
+              <p class="planner-field-note" id="decor-selection-note">Choose one or more styles. Custom combinations are confirmed in your final quote.</p>
+              <div class="planner-decor-options">
+                <label class="planner-decor-option"><input id="decor-flowers" name="decor" type="checkbox" value="flowers"><span>Flower decoration</span></label>
+                <label class="planner-decor-option"><input id="decor-cloth" name="decor" type="checkbox" value="cloth"><span>Cloth decoration</span></label>
+                <label class="planner-decor-option"><input id="decor-balloons" name="decor" type="checkbox" value="balloons"><span>Balloon decoration</span></label>
+                <label class="planner-decor-option"><input id="decor-themed" name="decor" type="checkbox" value="themed"><span>Custom theme / stage<small>Quote required</small></span></label>
+                <label class="planner-decor-option"><input id="decor-none" name="decor" type="checkbox" value="none"><span>No decoration needed</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="planner-furniture-field">
+              <legend>Chairs &amp; tables</legend>
+              <div class="planner-furniture-counts">
+                <label for="estimate-chairs">Chairs
+                  <input id="estimate-chairs" name="chairs" type="number" min="0" max="10000" step="1" inputmode="numeric" placeholder="e.g. 40" required>
+                </label>
+                <label for="estimate-tables">Tables
+                  <input id="estimate-tables" name="tables" type="number" min="0" max="10000" step="1" inputmode="numeric" value="0" required>
+                </label>
+              </div>
+              <p class="planner-field-note">Enter 0 for anything you don’t need.</p>
+            </fieldset>
+            <fieldset class="planner-gift-fieldset">
+              <legend>Return gifts</legend>
+              <div class="planner-gift-fields">
+                <label for="estimate-gift"><span id="gift-type-label">Gift type</span>
+                  <select id="estimate-gift" name="gift" aria-labelledby="gift-type-label" aria-describedby="gift-type-note" required><option value="">Choose a gift option</option><option value="none">No return gifts needed</option><option value="activity">Kids’ activity sets</option><option value="keepsake">Traditional keepsakes</option><option value="sweets">Sweets / gift hampers</option><option value="custom">Something else · quote required</option></select>
+                  <span class="planner-field-note" id="gift-type-note">Choose a gift type, then a budget per piece. Final pricing depends on the selected items.</span>
+                </label>
+                <label for="estimate-gift-budget" id="gift-budget-field" hidden><span id="gift-budget-label">Budget per gift</span>
+                  <select id="estimate-gift-budget" name="giftBudget" aria-labelledby="gift-budget-label" aria-describedby="gift-budget-note" disabled><option value="tier">Use package allowance</option><option value="250-500">₹250–₹500</option><option value="500-750">₹500–₹750</option><option value="750-1000">₹750–₹1,000</option><option value="above-1000">Above ₹1,000</option></select>
+                  <span class="planner-field-note" id="gift-budget-note">A selected range is your budget allowance, subject to final gift selection.</span>
+                </label>
+                <label for="estimate-gift-quantity" id="gift-quantity-field" hidden>Number of return gifts
+                  <input id="estimate-gift-quantity" name="giftQuantity" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="e.g. 25 gifts" disabled>
+                </label>
+                <label for="estimate-gift-details" id="gift-details-field" hidden><span id="gift-idea-label">Custom gift idea</span>
+                  <input id="estimate-gift-details" name="giftDetails" type="text" maxlength="160" aria-labelledby="gift-idea-label" aria-describedby="gift-idea-note" placeholder="e.g. personalised art kits" disabled>
+                  <span class="planner-field-note" id="gift-idea-note">Use at least 2 words, such as “personalised art kits”.</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="planner-form-footer"><p>Estimates include your selected services, transportation and miscellaneous charges. Menu, date, location and custom requirements can affect the final quote.</p><button class="button" id="estimate-submit" type="submit">Compare my estimates <span aria-hidden="true">↗</span></button></div>
+          <p class="planner-status" id="planner-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="estimate-results" id="estimate-results" aria-labelledby="estimate-results-title" hidden>
+          <div class="estimate-results-heading"><div><p class="eyebrow">Three ways to make it yours</p><h3 id="estimate-results-title" tabindex="-1">Your celebration, estimated.</h3></div><p id="estimate-selection-summary"></p></div>
+          <nav class="estimate-quick-compare" id="estimate-quick-compare" aria-label="Compare estimate options"></nav>
+          <div class="estimate-grid" id="estimate-grid"></div>
+          <p class="estimate-disclaimer" id="estimate-disclaimer"></p>
+        </div>
+      </div>
+    </section>
+
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="shell contact-grid">
         <div class="contact-intro">
           <p class="eyebrow">Get in touch</p>
-          <h2 id="contact-title">Let’s plan <em>your celebration.</em></h2>
-          <p>Share a few details and we’ll discuss availability, ideas and pricing with you.</p>
-          <div class="contact-links">
+          <h2 id="contact-title">Let’s plan<br><em>your celebration.</em></h2>
+          <p>Tell us what you have in mind. We’ll help with ideas, availability and a quote.</p>
+          <div class="contact-card">
             <div class="contact-phone-group" role="group" aria-labelledby="contact-call-title">
-              <h3 id="contact-call-title">Contact Us</h3>
-              <a href="tel:+919036544997">+91 90365 44997 <span aria-hidden="true">↗</span></a>
-              <a href="tel:+919663741373">+91 96637 41373 <span aria-hidden="true">↗</span></a>
-              <a href="tel:+919380945697">+91 93809 45697 <span aria-hidden="true">↗</span></a>
+              <div class="contact-card-heading">
+                <h3 id="contact-call-title">Contact Us</h3>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 3 5-3 3a16 16 0 0 0 5 5l3-3 5 3v3a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2z"/></svg>
+              </div>
+              <a class="contact-phone" href="tel:+919036544997"><span>+91 90365 44997</span><span class="contact-call-action" aria-hidden="true">↗</span></a>
+              <a class="contact-phone" href="tel:+919663741373"><span>+91 96637 41373</span><span class="contact-call-action" aria-hidden="true">↗</span></a>
+              <a class="contact-phone" href="tel:+919380945697"><span>+91 93809 45697</span><span class="contact-call-action" aria-hidden="true">↗</span></a>
             </div>
-            <a href="https://wa.me/919036544997" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
-            <a href="mailto:mythrievents.in@gmail.com">mythrievents.in@gmail.com <span aria-hidden="true">↗</span></a>
+            <div class="contact-actions">
+              <a class="contact-channel contact-whatsapp" href="https://wa.me/919036544997" target="_blank" rel="noopener noreferrer">
+                <img src="images/whatsapp.svg" alt="" width="22" height="22" decoding="async">
+                <span>WhatsApp</span>
+              </a>
+              <a class="contact-channel" href="mailto:mythrievents.in@gmail.com" aria-label="Email Mythri Events at mythrievents.in@gmail.com" title="mythrievents.in@gmail.com">
+                <img src="images/gmail.svg" alt="" width="22" height="22" decoding="async">
+                <span>Email us</span>
+              </a>
+            </div>
           </div>
-          <address>Akash Nagar, PWD Road, Bengaluru 560016</address>
-          <p class="contact-hours">Monday to Saturday · 9 am to 9 pm IST</p>
+          <div class="contact-meta">
+            <div class="contact-detail">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <address>Akash Nagar, PWD Road,<br>Bengaluru 560016</address>
+            </div>
+            <div class="contact-detail">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <p class="contact-hours">Mon–Sat · 9 am–9 pm IST</p>
+            </div>
+          </div>
         </div>
         <form class="enquiry-form" id="enquiry-form" aria-label="Celebration enquiry" hidden>
+          <div class="enquiry-heading">
+            <h3>Tell us about your event</h3>
+            <p>Share the basics. We’ll help with the details.</p>
+          </div>
           <div class="form-grid">
             <label for="enquiry-name">Your name
               <input id="enquiry-name" name="name" type="text" autocomplete="name" required>
@@ -364,6 +629,22 @@
           <summary>Can we customise a package?</summary>
           <p>Yes. Tell us about your space, guest count and the services you’d like. We’ll put together a quote after talking through the details.</p>
         </details>
+        <details>
+          <summary>Do you offer vegetarian and non-vegetarian catering?</summary>
+          <p>Yes. Choose either option in the calculator and tell us how many guests you expect. Final pricing is subject to your menu selection.</p>
+        </details>
+        <details>
+          <summary>Can you arrange return gifts?</summary>
+          <p>Yes. Share the gift type, quantity and your budget per gift. We’ll confirm suitable options and pricing based on the items selected.</p>
+        </details>
+        <details>
+          <summary>Is the calculator estimate the final price?</summary>
+          <p>The calculator gives an approximate range for selected services, including transportation and miscellaneous charges. Menu choices and custom requirements can change the final quote. Venue, taxes and additional setup are confirmed separately.</p>
+        </details>
+        <details>
+          <summary>Which areas of Bengaluru do you serve?</summary>
+          <p>We plan celebrations in Bengaluru. Share your venue or neighbourhood, event date and requirements so we can confirm availability and arrangements.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -374,10 +655,21 @@
         <span class="brand-mark"><img src="images/mythri-loading.png" width="500" height="500" alt="" loading="lazy"></span>
         <span>Mythri <span class="brand-accent">Events</span></span>
       </a>
-      <p>© Mythri Events · Bengaluru</p>
+      <p>© <span id="copyright-year">2026</span> Mythri Events · Bengaluru</p>
       <a class="text-link" href="https://www.instagram.com/mythri_events5/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
+
+  <nav class="mobile-contact-bar" aria-label="Quick contact">
+    <a class="mobile-call" href="tel:+919036544997">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 3 5-3 3a16 16 0 0 0 5 5l3-3 5 3v3a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2z"/></svg>
+      <span>Call us</span>
+    </a>
+    <a class="mobile-whatsapp" href="https://wa.me/919036544997" target="_blank" rel="noopener noreferrer">
+      <img src="images/whatsapp.svg" alt="" width="22" height="22" decoding="async">
+      <span>WhatsApp</span><span aria-hidden="true">↗</span>
+    </a>
+  </nav>
 
   <dialog class="gallery-dialog" id="gallery-dialog" aria-label="Celebration photo">
     <button class="gallery-close" id="gallery-close" type="button" aria-label="Close photo" autofocus>×</button>
